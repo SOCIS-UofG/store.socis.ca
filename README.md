@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# store.socis.ca
 
-## Getting Started
+It's live at https://store-socisuofg.vercel.app.
 
-First, run the development server:
+A preview of the merch store. Nothing's for sale yet, so there's no cart or checkout.
+
+![The site](docs/screenshot.png)
+
+It's built with Next.js, React and TypeScript.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It's on http://localhost:3000. `npm run check` runs the types, the linter and the formatter.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+- `src/app`: the pages
+- `src/components`: the parts only this site uses
+- `src/ui`: the design every SOCIS site shares
 
-## Learn More
+`src/ui` is the same in every SOCIS repo. If you change something there, copy it to the others.
 
-To learn more about Next.js, take a look at the following resources:
+## Good to know
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- The products are in `src/components/products.ts`. The home page shows the first three, from `/api/products`.
+- To sell them for real, it needs a Stripe account, prices and a checkout.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+MIT
