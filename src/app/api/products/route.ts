@@ -1,7 +1,7 @@
 import { formatPrice } from "@/components/product";
 import { getProducts } from "@/server/products";
 
-/** The home page on socis.ca shows a few of these. */
+/** The home page shows a few of these. */
 export async function GET(): Promise<Response> {
   const products = await getProducts();
 

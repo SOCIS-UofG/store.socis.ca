@@ -1,5 +1,7 @@
 # store.socis.ca
 
+It's live at https://store-socisuofg.vercel.app.
+
 The merch store. Products, prices and photos come from Stripe, and people pay on Stripe's own page.
 
 ![The site](docs/screenshot.png)
