@@ -1,7 +1,5 @@
 # store.socis.ca
 
-It's live at https://store-socisuofg.vercel.app.
-
 A preview of the merch store. Nothing's for sale yet, so there's no cart or checkout.
 
 ![The site](docs/screenshot.png)
