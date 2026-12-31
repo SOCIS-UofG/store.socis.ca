@@ -1,9 +1,8 @@
 import { type Metadata, type Viewport } from "next";
 import { type ReactNode } from "react";
+import { getLinks } from "@/server/siteLinks";
 import { Shell } from "@/ui/Shell";
 import { SITES } from "@/ui/sites";
-
-export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = { themeColor: "#0b0b0c" };
 
@@ -15,6 +14,14 @@ export const metadata: Metadata = {
   openGraph: { siteName: "SOCIS", type: "website" },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return <Shell site="store">{children}</Shell>;
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  return (
+    <Shell site="store" links={await getLinks()}>
+      {children}
+    </Shell>
+  );
 }

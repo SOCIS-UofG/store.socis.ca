@@ -15,9 +15,6 @@ const config: NextConfig = {
   // Vercel builds every branch but main as a preview
   env: { SITE_PREFIX: process.env.VERCEL_ENV === "preview" ? "dev-" : "" },
   agentRules: false,
-  images: {
-    remotePatterns: [{ protocol: "https", hostname: "files.stripe.com" }],
-  },
 
   experimental: { agentUpgrade: false },
 

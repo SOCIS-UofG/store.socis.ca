@@ -1,10 +1,8 @@
 import { type Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AddButton } from "@/components/AddButton";
-import { CartLink } from "@/components/CartLink";
-import { formatPrice, type Product } from "@/components/product";
 import { ProductGrid } from "@/components/ProductGrid";
-import { getProducts } from "@/server/products";
+import { type Product, PRODUCTS } from "@/components/products";
 import { Goods } from "@/ui/Goods";
 
 const COUNT_OTHERS = 3;
@@ -16,9 +14,13 @@ interface PageProps {
 async function findProduct(
   params: PageProps["params"],
 ): Promise<Product | undefined> {
-  const [{ id }, products] = await Promise.all([params, getProducts()]);
+  const { id } = await params;
 
-  return products.find((product) => product.id === id);
+  return PRODUCTS.find((product) => product.id === id);
+}
+
+export function generateStaticParams(): { id: string }[] {
+  return PRODUCTS.map(({ id }) => ({ id }));
 }
 
 export async function generateMetadata({
@@ -36,33 +38,28 @@ export default async function ProductPage({ params }: PageProps) {
     notFound();
   }
 
-  const { id, name, description, image, cents, currency } = product;
-  const others = (await getProducts())
-    .filter((other) => other.id !== id)
-    .slice(0, COUNT_OTHERS);
+  const others = PRODUCTS.filter((other) => other !== product);
 
   return (
     <>
       <section className="halves below-nav">
         <div className="showcase">
-          <Goods name={name} image={image} />
+          <Goods name={product.name} />
         </div>
         <div className="details">
-          <p className="when">{formatPrice(cents, currency)}</p>
-          <h1>{name}</h1>
-          {description && <p>{description}</p>}
+          <h1>{product.name}</h1>
+          <p>This is just a preview. You can&apos;t buy it yet.</p>
           <div className="row">
-            <AddButton id={id} />
-            <CartLink isPlain />
+            <Link className="button big" href="/">
+              Back to the store
+            </Link>
           </div>
         </div>
       </section>
-      {others.length > 0 && (
-        <section className="band">
-          <h2 className="title">Goes well with</h2>
-          <ProductGrid products={others} />
-        </section>
-      )}
+      <section className="band">
+        <h2 className="title">Goes well with</h2>
+        <ProductGrid products={others.slice(0, COUNT_OTHERS)} />
+      </section>
     </>
   );
 }

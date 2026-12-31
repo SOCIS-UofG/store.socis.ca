@@ -1,16 +1,8 @@
-import { formatPrice } from "@/components/product";
-import { getProducts } from "@/server/products";
+import { PRODUCTS } from "@/components/products";
+
+export const dynamic = "force-static";
 
 /** The home page shows a few of these. */
-export async function GET(): Promise<Response> {
-  const products = await getProducts();
-
-  return Response.json(
-    products.map(({ id, name, image, cents, currency }) => ({
-      id,
-      name,
-      image,
-      price: formatPrice(cents, currency),
-    })),
-  );
+export function GET(): Response {
+  return Response.json(PRODUCTS);
 }
