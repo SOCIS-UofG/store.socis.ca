@@ -1,28 +1,20 @@
-import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
-import "./globals.css";
+import { type Metadata, type Viewport } from "next";
+import { type ReactNode } from "react";
+import { Shell } from "@/ui/Shell";
+import { SITES } from "@/ui/sites";
 
-const poppins = Poppins({
-  display: "swap",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"],
-});
+export const dynamic = "force-dynamic";
+
+export const viewport: Viewport = { themeColor: "#0b0b0c" };
 
 export const metadata: Metadata = {
-  title: "SOCIS | Store",
+  metadataBase: new URL(SITES.store),
+  title: { default: "Store | SOCIS", template: "%s | SOCIS" },
   description:
-    "The Society of Computing and Information Science (SOCIS) is a student organization at the University of Guelph.",
-  keywords: ["SOCIS", "University of Guelph", "Store"],
+    "Merch from SOCIS, the computer science society at the University of Guelph.",
+  openGraph: { siteName: "SOCIS", type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body className={poppins.className}>{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return <Shell site="store">{children}</Shell>;
 }
